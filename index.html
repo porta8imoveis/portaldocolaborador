@@ -1107,6 +1107,7 @@ async function atualizarAniversariantes(){
     if(!r.ok) return;
     const j = await r.json();
     if(!j || !Array.isArray(j.aniversariantes)) return;
+    if(j.mes && Number(j.mes) !== new Date().getMonth()+1) return; /* lista de outro mês (desatualizada): mantém a reserva */
     ANIVERSARIANTES = j.aniversariantes.filter(a => a && a.nome && a.dia);
     montarAniversariantes();
     comemorarAniversarios();
